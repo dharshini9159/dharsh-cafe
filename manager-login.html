@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manager Login | Dharsh's Cafe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><span class="logo-icon">☕</span> Dharsh's Cafe</a>
+    </div>
+  </header>
+  <div class="form-card">
+    <h2>Manager Login</h2>
+    <p class="sub">Secure access for cafe management</p>
+    <p style="text-align:center;font-size:0.85rem;color:var(--muted);margin-bottom:1rem">
+      Demo: username <strong>manager</strong> / password <strong>manager123</strong>
+    </p>
+    <form id="manager-login-form">
+      <div class="form-group"><label>Username</label><input type="text" name="username" required autofocus></div>
+      <div class="form-group"><label>Password</label><input type="password" name="password" required></div>
+      <div class="form-actions"><button type="submit" class="btn btn-primary">Login to Dashboard</button></div>
+    </form>
+  </div>
+  <div id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

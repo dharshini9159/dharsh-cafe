@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Table | Dharsh's Cafe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><span class="logo-icon">☕</span> Dharsh's Cafe</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Food Menu</a></li>
+        <li><a href="reservation.html" class="active">Table Booking</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="btn btn-outline" style="padding:0.4rem 0.8rem">🛒 <span class="cart-badge">0</span></a>
+        <span id="nav-auth"></span>
+      </div>
+    </div>
+  </header>
+  <section class="section">
+    <div class="divider"><h1 class="section-title" style="margin:0">Book a Table</h1></div>
+    <div class="form-card" style="max-width:500px">
+      <p class="sub">Reserve your table at Dharsh's Cafe</p>
+      <form id="reservation-form">
+        <div class="form-group"><label>Name *</label><input type="text" name="name" required></div>
+        <div class="form-group"><label>Phone *</label><input type="text" name="phone" required></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email"></div>
+        <div class="form-group"><label>Date *</label><input type="date" name="date" required></div>
+        <div class="form-group"><label>Time *</label><input type="time" name="time" required></div>
+        <div class="form-group"><label>Guests *</label><input type="number" name="guests" value="2" min="1" max="20" required></div>
+        <div class="form-group"><label>Special Requests</label><textarea name="notes" rows="2"></textarea></div>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Request Reservation</button></div>
+      </form>
+      <p style="text-align:center;margin-top:1rem;font-size:0.88rem"><a href="my-reservations.html">View my reservations</a></p>
+    </div>
+  </section>
+  <div id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

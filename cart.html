@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Dharsh's Cafe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="index.html" class="logo"><span class="logo-icon">☕</span> Dharsh's Cafe</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Food Menu</a></li>
+        <li><a href="reservation.html">Table Booking</a></li>
+        <li><a href="orders.html">My Orders</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="cart.html" class="btn btn-outline" style="padding:0.4rem 0.8rem">🛒 <span class="cart-badge">0</span></a>
+        <span id="nav-auth"></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="divider"><h1 class="section-title" style="margin:0">Your Cart</h1></div>
+
+    <div id="cart-empty" class="card" style="text-align:center;padding:2.5rem;display:none">
+      <p style="font-size:1.15rem;margin-bottom:1rem">Your cart is empty</p>
+      <a href="menu.html" class="btn btn-primary">Browse Menu</a>
+    </div>
+
+    <table class="cart-table">
+      <thead>
+        <tr><th>Item</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr>
+      </thead>
+      <tbody id="cart-body"></tbody>
+    </table>
+
+    <div id="cart-summary" style="margin-top:1.4rem;display:none;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+      <a href="menu.html" class="btn btn-dark">← Continue Shopping</a>
+      <div style="text-align:right">
+        <p style="font-size:1.25rem;font-weight:700;color:var(--terracotta)">Subtotal: <span id="subtotal-val">₹0</span></p>
+        <a href="checkout.html" class="btn btn-primary" style="margin-top:0.7rem">Proceed to Checkout →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-bottom" style="border:none;margin:0">© 2026 Dharsh's Cafe</div>
+  </footer>
+  <div id="toast"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>
