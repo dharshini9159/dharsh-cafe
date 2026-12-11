@@ -139,6 +139,41 @@ function updateCartBadge() {
   });
 }
 
+// ── Validation (International phone – E.164 style) ───────────────────────────
+// Accepts +country code, spaces, dashes, parentheses.
+// Stored in normalized form: + followed by 8–15 digits (ITU E.164).
+// Examples: +919876543210, +14155552671, 9876543210 (treated as local 10-digit)
+function normalizePhone(phone) {
+  let p = String(phone || '').trim();
+  p = p.replace(/[\s\-().]/g, '');
+  if (!p) return '';
+  // Keep leading + if present
+  const hasPlus = p.startsWith('+');
+  p = p.replace(/\+/g, '');
+  p = p.replace(/\D/g, ''); // digits only
+  if (!p) return '';
+  // Indian local 10-digit (starts 6–9) → store as +91XXXXXXXXXX
+  if (!hasPlus && /^[6-9]\d{9}$/.test(p)) return '+91' + p;
+  // Indian with leading 0
+  if (!hasPlus && /^0[6-9]\d{9}$/.test(p)) return '+91' + p.slice(1);
+  // Already has country code digits
+  return '+' + p;
+}
+function isValidPhone(phone) {
+  const raw = String(phone || '').trim();
+  if (!raw) return false;
+  let p = raw.replace(/[\s\-().]/g, '');
+  const hasPlus = p.startsWith('+');
+  p = p.replace(/\+/g, '').replace(/\D/g, '');
+  if (!p) return false;
+  // Local Indian 10-digit
+  if (!hasPlus && /^[6-9]\d{9}$/.test(p)) return true;
+  if (!hasPlus && /^0[6-9]\d{9}$/.test(p)) return true;
+  // International: 8–15 digits total (E.164)
+  if (p.length >= 8 && p.length <= 15) return true;
+  return false;
+}
+
 // ── Auth ─────────────────────────────────────────────────────────────────────
 function register(data) {
   const users = getUsers();
@@ -146,16 +181,21 @@ function register(data) {
     toast('Username already taken');
     return false;
   }
+  if (!isValidPhone(data.phone)) {
+    toast('Invalid phone number. Use international format e.g. +919876543210 or 10-digit mobile.');
+    return false;
+  }
+  const phone = normalizePhone(data.phone);
   users.push({
     username: data.username,
     password: data.password,
     name: data.name,
-    phone: data.phone || '',
+    phone: phone,
     email: data.email || '',
     role: 'customer'
   });
   saveUsers(users);
-  setUser({ username: data.username, name: data.name, role: 'customer', phone: data.phone });
+  setUser({ username: data.username, name: data.name, role: 'customer', phone: phone });
   toast('Account created!');
   return true;
 }
@@ -196,14 +236,22 @@ function placeOrder(form) {
     toast('Cart is empty');
     return false;
   }
+  if (!form.name || !String(form.name).trim()) {
+    toast('Please enter your name.');
+    return false;
+  }
+  if (!isValidPhone(form.phone)) {
+    toast('Invalid phone number. Use international format e.g. +919876543210 or 10-digit mobile.');
+    return false;
+  }
   const subtotal = cartSubtotal();
   const tax = Math.round(subtotal * 0.05);
   const total = subtotal + tax;
   const order = {
     id: 'DC' + Date.now().toString(36).toUpperCase(),
     user: user.username,
-    name: form.name,
-    phone: form.phone,
+    name: String(form.name).trim(),
+    phone: normalizePhone(form.phone),
     email: form.email || '',
     type: form.type || 'takeaway',
     payment: form.payment || 'cash',
@@ -226,7 +274,18 @@ function placeOrder(form) {
 
 // ── Reservations ─────────────────────────────────────────────────────────────
 function bookReservation(form) {
-  const key = form.date + '|' + form.time;
+  if (!form.name || !String(form.name).trim()) {
+    toast('Please enter your name.');
+    return false;
+  }
+  if (!isValidPhone(form.phone)) {
+    toast('Invalid phone number. Use international format e.g. +919876543210 or 10-digit mobile.');
+    return false;
+  }
+  if (!form.date || !form.time) {
+    toast('Please select date and time.');
+    return false;
+  }
   const existing = getReservations().filter(r =>
     r.date === form.date && r.time === form.time && r.status !== 'Cancelled'
   );
@@ -234,12 +293,13 @@ function bookReservation(form) {
     toast('This slot is full. Choose another time.');
     return false;
   }
+  const user = getUser();
   const res = {
     id: 'R' + Date.now().toString(36).toUpperCase(),
-    user: (getUser() || {}).username || '',
-    name: form.name,
-    phone: form.phone,
-    email: form.email || '',
+    user: (user && user.username) || '',
+    name: String(form.name).trim(),
+    phone: normalizePhone(form.phone),
+    email: form.email || (user && user.email) || '',
     date: form.date,
     time: form.time,
     guests: form.guests,
